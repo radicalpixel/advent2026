@@ -1,0 +1,49 @@
+[versions]
+agp = "9.3.3"
+annotation = "1.11.0"
+coreKtx = "1.19.1"
+hiltAndroid = "2.60.1"
+hiltCompiler = "2.60.1"
+hiltNavigationCompose = "1.4.0"
+lifecycleRuntimeKtx = "2.11.1"
+activityCompose = "1.13.0"
+kotlin = "2.4.21"
+composeBom = "2026.11.01"
+composeNavigation = "1.2.2"
+jetbrainsKotlinJvm = "2.4.21"
+coroutines = "1.11.0"
+ksp = "2.3.11"
+hilt = "2.60.1"
+
+[libraries]
+# Kotlin
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
+coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+# Android
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
+androidx-lifecycle-viewmodel-navigation = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-navigation3", version.ref = "lifecycleRuntimeKtx" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+# Material
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+# Navigation
+androidx-navigation-runtime = { group = "androidx.navigation3", name = "navigation3-runtime", version.ref = "composeNavigation" }
+androidx-navigation-ui = { group = "androidx.navigation3", name = "navigation3-ui", version.ref = "composeNavigation" }
+# Injection
+androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hiltAndroid" }
+hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hiltCompiler" }
+# Test
+coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jetbrainsKotlinJvm" }
+google-devtools-ksp = {id = "com.google.devtools.ksp", version.ref = "ksp" }
+google-dagger-hilt-android = {id = "com.google.dagger.hilt.android", version.ref = "hilt" }
