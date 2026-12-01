@@ -1,46 +1,35 @@
 package com.pixelized.advent.core.day1
 
 class IdScanner {
-    fun find3MostCommon(
+
+    fun findExtremeIds(
         input: List<Int>
     ): List<Int> {
-        val hash = hashMapOf<Int, Int>()
-
-        var firstValue = 0
-        var firstAmount = 0
-        var secondValue = 0
-        var secondAmount = 0
-        var thirdValue = 0
-        var thirdAmount = 0
+        val amountByValue = hashMapOf<Int, Int>()
+        val valueByAmount = hashMapOf<Int, MutableList<Int>>()
 
         input.forEach { value ->
-            val amount = hash.getOrDefault(value, 0) + 1
-            hash[value] = amount
+            val amount = amountByValue.getOrDefault(value, 0) + 1
+            amountByValue[value] = amount
 
-            when {
-                firstAmount < amount -> {
-                    if (secondValue == value) {
-                        secondValue = firstValue
-                        secondAmount = firstAmount
-                    }
-                    firstValue = value
-                    firstAmount = amount
-                }
-                secondAmount < amount -> {
-                    if (thirdValue == value) {
-                        thirdValue = secondValue
-                        thirdAmount = secondAmount
-                    }
-                    secondValue = value
-                    secondAmount = amount
-                }
-                thirdAmount < amount -> {
-                    thirdValue = value
-                    thirdAmount = amount
-                }
+            if (amount > 1) {
+                valueByAmount[amount - 1]?.apply { remove(value) }
             }
+            valueByAmount[amount] = valueByAmount.getOrDefault(amount, mutableListOf())
+                .apply { add(value) }
         }
 
-        return listOf(firstValue, secondValue, thirdValue)
+        val sortedInputByUsage = valueByAmount.flatMap { entry ->
+            entry.value
+        }
+
+        return listOf(
+            sortedInputByUsage[sortedInputByUsage.lastIndex - 0],
+            sortedInputByUsage[sortedInputByUsage.lastIndex - 1],
+            sortedInputByUsage[sortedInputByUsage.lastIndex - 2],
+            sortedInputByUsage[0],
+            sortedInputByUsage[1],
+            sortedInputByUsage[2],
+        )
     }
 }
