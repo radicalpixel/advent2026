@@ -14,6 +14,7 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.pixelized.advent.app.ui.navigation.destination.day1ScreenDestinationEntry
 import com.pixelized.advent.app.ui.navigation.destination.mainScreenDestinationEntry
 
 val LocalMainNavigator = staticCompositionLocalOf<MainNavigator> {
@@ -33,6 +34,7 @@ fun MainNavDisplay(
             mainNavigator = mainNavigator,
         ) {
             mainScreenDestinationEntry()
+            day1ScreenDestinationEntry()
         }
     }
 }

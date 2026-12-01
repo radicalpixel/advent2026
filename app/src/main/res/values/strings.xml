@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Advent2026</string>
+    
+    <string name="day1_title">Dusty Shed</string>
+    <string name="day1_amount">amount</string>
+    <string name="day1_most">Most</string>
+    <string name="day1_least">Least</string>
 </resources>

@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -20,26 +21,38 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pixelized.advent.app.R
+import com.pixelized.advent.app.ui.navigation.destination.navigateToDay1Screen
+import com.pixelized.advent.app.ui.navigation.main.LocalMainNavigator
 import com.pixelized.advent.app.ui.theme.AdventOfCodeTheme
 import com.pixelized.advent.app.ui.theme.advent
 
-private enum class Daily(
+private enum class DailyUio(
     @StringRes
     val resource: Int,
-)
+) {
+    DAY1(R.string.day1_title)
+}
 
 @Composable
-private fun rememberDailies(): List<Daily> {
+private fun rememberDailies(): List<DailyUio> {
     return remember {
-        emptyList()
+        listOf(
+            DailyUio.DAY1,
+        )
     }
 }
 
 @Composable
 fun MainScreen() {
+    val navigator = LocalMainNavigator.current
+
     MainContent(
         dailies = rememberDailies(),
-        onDaily = { },
+        onDaily = {
+            when (it) {
+                DailyUio.DAY1 -> navigator.navigateToDay1Screen()
+            }
+        },
     )
 }
 
@@ -47,8 +60,8 @@ fun MainScreen() {
 @Composable
 private fun MainContent(
     modifier: Modifier = Modifier,
-    dailies: List<Daily>,
-    onDaily: (Daily) -> Unit,
+    dailies: List<DailyUio>,
+    onDaily: (DailyUio) -> Unit,
 ) {
     Scaffold(
         modifier = modifier,
@@ -70,7 +83,8 @@ private fun MainContent(
                     modifier = Modifier
                         .clickable { onDaily(item) }
                         .minimumInteractiveComponentSize()
-                        .padding(horizontal = 8.dp),
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(space = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

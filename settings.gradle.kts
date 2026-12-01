@@ -25,6 +25,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AdventOfCode2019"
+rootProject.name = "AdventOfCode2026"
 include(":app")
 include(":core")
