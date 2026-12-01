@@ -1,0 +1,13 @@
+package com.pixelized.advent.core.utils
+
+import java.io.File
+
+private const val RESOURCES_DIR = "./src/main/resources/"
+
+enum class Input(val fileName: String) {
+    DAY1("day1")
+}
+
+fun loadInputFile(input: Input): List<String> {
+    return File("$RESOURCES_DIR${input.fileName}.input").readLines()
+}
