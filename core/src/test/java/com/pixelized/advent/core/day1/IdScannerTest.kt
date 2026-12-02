@@ -27,9 +27,9 @@ class IdScannerTest {
         val scanner = IdScanner()
         val result = scanner.findExtremeIds(input = data)
 
-        assertEquals(55, result[3])
+        assertEquals(78, result[3])
         assertEquals(45, result[4])
-        assertEquals(78, result[5])
+        assertEquals(55, result[5])
         assertEquals(193050, result[3] * result[4] * result[5])
     }
 
@@ -40,8 +40,8 @@ class IdScannerTest {
         val result = scanner.findExtremeIds(input = data)
 
         assertEquals(405, result[0])
-        assertEquals(548, result[1])
-        assertEquals(320, result[2])
+        assertEquals(320, result[1])
+        assertEquals(548, result[2])
         assertEquals(71020800, result[0] * result[1] * result[2])
     }
 
@@ -51,9 +51,9 @@ class IdScannerTest {
         val scanner = IdScanner()
         val result = scanner.findExtremeIds(input = data)
 
-        assertEquals(399, result[3])
-        assertEquals(369, result[4])
-        assertEquals(214, result[5])
+        assertEquals(214, result[3])
+        assertEquals(399, result[4])
+        assertEquals(369, result[5])
         assertEquals(31507434, result[3] * result[4] * result[5])
     }
 

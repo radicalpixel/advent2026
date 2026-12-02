@@ -10,6 +10,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.UUID
 import javax.inject.Inject
 import kotlin.time.DurationUnit
 import kotlin.time.toDuration
@@ -19,6 +20,8 @@ class Day1ViewModel @Inject constructor() : ViewModel() {
 
     private val scanner = IdScanner()
     val daily = MutableStateFlow(empty())
+
+    private val placeholderId = (0..5).map { UUID.randomUUID().toString() }
 
     init {
         viewModelScope.launch {
@@ -32,6 +35,7 @@ class Day1ViewModel @Inject constructor() : ViewModel() {
                             value = string,
                         )
                     },
+                    amount = emptyList(),
                     most = emptyList(),
                     least = emptyList(),
                 )
@@ -43,6 +47,8 @@ class Day1ViewModel @Inject constructor() : ViewModel() {
 
     fun scan() {
         val inputs = CoreResources.getInput(input = Input.DAY1).map { it.toInt() }.toMutableList()
+        val inputInitialSize = inputs.size
+
         viewModelScope.launch {
             scanner.findExtremeIds(
                 input = inputs,
@@ -50,35 +56,73 @@ class Day1ViewModel @Inject constructor() : ViewModel() {
                     delay(50.toDuration(DurationUnit.MILLISECONDS))
                     daily.update { daily ->
                         daily.copy(
-                            inputs = daily.inputs.toMutableList().also {
-                                it.removeAt(0)
+                            inputs = daily.inputs.toMutableList()
+                                .also { if (it.isNotEmpty()) it.removeAt(0) },
+                            amount = when {
+                                daily.inputs.isEmpty() && daily.amount.isEmpty() -> {
+                                    output.accumulator.map { (value, amount) ->
+                                        Day1Uio.Input(
+                                            id = inputInitialSize + value,
+                                            value = "$value $amount"
+                                        )
+                                    }.toMutableList().also {
+                                        it.removeAt(0)
+                                    }
+                                }
+
+                                daily.inputs.isEmpty() -> {
+                                    daily.amount.toMutableList()
+                                        .also { if (it.isNotEmpty()) it.removeAt(0) }
+                                }
+
+                                else -> {
+                                    emptyList()
+                                }
                             },
                             most = listOf(
                                 Day1Uio.Amount(
+                                    id = output.firstMost.value
+                                        .takeIf { it != 0 }?.toString()
+                                        ?: placeholderId[0],
                                     value = "${output.firstMost.value}",
                                     amount = "${output.firstMost.amount}",
                                 ),
                                 Day1Uio.Amount(
+                                    id = output.secondMost.value
+                                        .takeIf { it != 0 }?.toString()
+                                        ?: placeholderId[1],
                                     value = "${output.secondMost.value}",
                                     amount = "${output.secondMost.amount}",
                                 ),
                                 Day1Uio.Amount(
-                                    value = "${output.tertiaryMost.value}",
-                                    amount = "${output.tertiaryMost.amount}",
+                                    id = output.thirdMost.value
+                                        .takeIf { it != 0 }?.toString()
+                                        ?: placeholderId[2],
+                                    value = "${output.thirdMost.value}",
+                                    amount = "${output.thirdMost.amount}",
                                 ),
                             ),
                             least = listOf(
                                 Day1Uio.Amount(
+                                    id = output.firstLeast.value
+                                        .takeIf { it != 0 }?.toString()
+                                        ?: placeholderId[3],
                                     value = "${output.firstLeast.value}",
-                                    amount = "${output.firstLeast.amount}",
+                                    amount = "${output.firstLeast.amount.takeIf { it != Int.MAX_VALUE } ?: 0}",
                                 ),
                                 Day1Uio.Amount(
+                                    id = output.secondLeast.value
+                                        .takeIf { it != 0 }?.toString()
+                                        ?: placeholderId[4],
                                     value = "${output.secondLeast.value}",
-                                    amount = "${output.secondLeast.amount}",
+                                    amount = "${output.secondLeast.amount.takeIf { it != Int.MAX_VALUE } ?: 0}",
                                 ),
                                 Day1Uio.Amount(
-                                    value = "${output.tertiaryLeast.value}",
-                                    amount = "${output.tertiaryLeast.amount}",
+                                    id = output.thirdLeast.value
+                                        .takeIf { it != 0 }?.toString()
+                                        ?: placeholderId[5],
+                                    value = "${output.thirdLeast.value}",
+                                    amount = "${output.thirdLeast.amount.takeIf { it != Int.MAX_VALUE } ?: 0}",
                                 ),
                             ),
                         )
@@ -90,6 +134,7 @@ class Day1ViewModel @Inject constructor() : ViewModel() {
 
     fun empty() = Day1Uio(
         inputs = emptyList(),
+        amount = emptyList(),
         most = emptyList(),
         least = emptyList(),
     )

@@ -31,10 +31,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pixelized.advent.app.R
 import com.pixelized.advent.app.ui.navigation.main.LocalMainNavigator
 import com.pixelized.advent.app.ui.theme.AdventOfCodeTheme
-import java.util.UUID
 
 data class Day1Uio(
     val inputs: List<Input>,
+    val amount: List<Input>,
     val most: List<Amount>,
     val least: List<Amount>,
 ) {
@@ -44,6 +44,7 @@ data class Day1Uio(
     )
 
     data class Amount(
+        val id: String,
         val value: String,
         val amount: String,
     )
@@ -134,6 +135,20 @@ private fun Inputs(
                 text = it.value,
             )
         }
+        items(
+            items = uio.value.amount,
+            key = { it.id },
+        ) {
+            Text(
+                modifier = Modifier.animateItem(
+                    placementSpec = spring(
+                        stiffness = Spring.StiffnessMedium,
+                    ),
+                ),
+                style = MaterialTheme.typography.headlineLarge,
+                text = it.value,
+            )
+        }
     }
 }
 
@@ -158,11 +173,7 @@ private fun Accumulator(
             }
             items(
                 items = uio.value.most,
-                key = { item ->
-                    item.value
-                        .takeIf { it.toIntOrNull() != 0 }
-                        ?: UUID.randomUUID().toString()
-                },
+                key = { item -> item.id },
             ) {
                 AccumulatorItem(
                     modifier = Modifier.animateItem(),
@@ -183,11 +194,7 @@ private fun Accumulator(
             }
             items(
                 items = uio.value.least,
-                key = { item ->
-                    item.value
-                        .takeIf { it.toIntOrNull() != 0 }
-                        ?: UUID.randomUUID().toString()
-                },
+                key = { item -> item.id },
             ) {
                 AccumulatorItem(
                     modifier = Modifier.animateItem(),
@@ -255,15 +262,16 @@ private fun Day1Preview() {
                         Day1Uio.Input(id = 19, value = "43"),
                         Day1Uio.Input(id = 20, value = "76"),
                     ),
+                    amount = emptyList(),
                     most = listOf(
-                        Day1Uio.Amount(value = "57", amount = "6"),
-                        Day1Uio.Amount(value = "43", amount = "5"),
-                        Day1Uio.Amount(value = "76", amount = "4"),
+                        Day1Uio.Amount(id = "0", value = "57", amount = "6"),
+                        Day1Uio.Amount(id = "1", value = "43", amount = "5"),
+                        Day1Uio.Amount(id = "2", value = "76", amount = "4"),
                     ),
                     least = listOf(
-                        Day1Uio.Amount(value = "55", amount = "3"),
-                        Day1Uio.Amount(value = "45", amount = "2"),
-                        Day1Uio.Amount(value = "78", amount = "1"),
+                        Day1Uio.Amount(id = "0", value = "55", amount = "3"),
+                        Day1Uio.Amount(id = "1", value = "45", amount = "2"),
+                        Day1Uio.Amount(id = "2", value = "78", amount = "1"),
                     ),
                 )
             )

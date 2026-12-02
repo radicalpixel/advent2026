@@ -3,12 +3,13 @@ package com.pixelized.advent.core.day1
 class IdScanner {
 
     class Output(
+        val accumulator: HashMap<Int, Int> = hashMapOf<Int, Int>(),
         val firstMost: Value = Value(value = 0, amount = 0),
         val secondMost: Value = Value(value = 0, amount = 0),
-        val tertiaryMost: Value = Value(value = 0, amount = 0),
-        val firstLeast: Value = Value(value = 0, amount = 0),
-        val secondLeast: Value = Value(value = 0, amount = 0),
-        val tertiaryLeast: Value = Value(value = 0, amount = 0),
+        val thirdMost: Value = Value(value = 0, amount = 0),
+        val firstLeast: Value = Value(value = 0, amount = Int.MAX_VALUE),
+        val secondLeast: Value = Value(value = 0, amount = Int.MAX_VALUE),
+        val thirdLeast: Value = Value(value = 0, amount = Int.MAX_VALUE),
     ) {
         data class Value(
             var value: Int,
@@ -20,62 +21,86 @@ class IdScanner {
         input: List<Int>,
         callback: (suspend (Output) -> Unit)? = null,
     ): List<Int> {
-        val amountByValue = hashMapOf<Int, Int>()
-        val valueByAmount = hashMapOf<Int, MutableList<Int>>()
         val output = Output()
 
         input.forEach { value ->
-            val amount = amountByValue.getOrDefault(value, 0) + 1
-            amountByValue[value] = amount
+            val amount = output.accumulator.getOrDefault(value, 0) + 1
+            output.accumulator[value] = amount
 
-            if (amount > 1) {
-                valueByAmount[amount - 1]?.apply { remove(value) }
+            when {
+                output.firstMost.amount < amount -> {
+                    if (output.firstMost.value != value && output.secondMost.value != value) {
+                        output.thirdMost.value = output.secondMost.value
+                        output.thirdMost.amount = output.secondMost.amount
+                    }
+                    if (output.firstMost.value != value) {
+                        output.secondMost.value = output.firstMost.value
+                        output.secondMost.amount = output.firstMost.amount
+                    }
+                    output.firstMost.value = value
+                    output.firstMost.amount = amount
+                }
+
+                output.secondMost.amount < amount -> {
+                    if (output.secondMost.value != value) {
+                        output.thirdMost.value = output.secondMost.value
+                        output.thirdMost.amount = output.secondMost.amount
+                    }
+                    output.secondMost.value = value
+                    output.secondMost.amount = amount
+                }
+
+                output.thirdMost.amount < amount -> {
+                    output.thirdMost.value = value
+                    output.thirdMost.amount = amount
+                }
             }
-            valueByAmount[amount] = valueByAmount
-                .getOrDefault(amount, mutableListOf())
-                .apply { add(value) }
-
             callback?.let { callback ->
-                val sortedInputByUsage = valueByAmount.flatMap { entry -> entry.value }
-
-                sortedInputByUsage.getOrNull(sortedInputByUsage.lastIndex - 0).let {
-                    output.firstMost.value = it ?: 0
-                    output.firstMost.amount = amountByValue[it] ?: 0
-                }
-                sortedInputByUsage.getOrNull(sortedInputByUsage.lastIndex - 1).let {
-                    output.secondMost.value = it ?: 0
-                    output.secondMost.amount = amountByValue[it] ?: 0
-                }
-                sortedInputByUsage.getOrNull(sortedInputByUsage.lastIndex - 2).let {
-                    output.tertiaryMost.value = it ?: 0
-                    output.tertiaryMost.amount = amountByValue[it] ?: 0
-                }
-                sortedInputByUsage.getOrNull(2).let {
-                    output.firstLeast.value = it ?: 0
-                    output.firstLeast.amount = amountByValue[it] ?: 0
-                }
-                sortedInputByUsage.getOrNull(1).let {
-                    output.secondLeast.value = it ?: 0
-                    output.secondLeast.amount = amountByValue[it] ?: 0
-                }
-                sortedInputByUsage.getOrNull(0).let {
-                    output.tertiaryLeast.value = it ?: 0
-                    output.tertiaryLeast.amount = amountByValue[it] ?: 0
-                }
-
                 callback(output)
             }
         }
 
-        val sortedInputByUsage = valueByAmount.flatMap { entry -> entry.value }
+        output.accumulator.forEach { (value, amount) ->
+            when {
+                output.firstLeast.amount > amount -> {
+                    if (output.firstLeast.value != value && output.secondLeast.value != value) {
+                        output.thirdLeast.value = output.secondLeast.value
+                        output.thirdLeast.amount = output.secondLeast.amount
+                    }
+                    if (output.firstLeast.value != value) {
+                        output.secondLeast.value = output.firstLeast.value
+                        output.secondLeast.amount = output.firstLeast.amount
+                    }
+                    output.firstLeast.value = value
+                    output.firstLeast.amount = amount
+                }
+
+                output.secondLeast.amount > amount -> {
+                    if (output.secondLeast.value != value) {
+                        output.thirdLeast.value = output.secondLeast.value
+                        output.thirdLeast.amount = output.secondLeast.amount
+                    }
+                    output.secondLeast.value = value
+                    output.secondLeast.amount = amount
+                }
+
+                output.thirdLeast.amount > amount -> {
+                    output.thirdLeast.value = value
+                    output.thirdLeast.amount = amount
+                }
+            }
+            callback?.let { callback ->
+                callback(output)
+            }
+        }
 
         return listOf(
-            sortedInputByUsage[sortedInputByUsage.lastIndex - 0],
-            sortedInputByUsage[sortedInputByUsage.lastIndex - 1],
-            sortedInputByUsage[sortedInputByUsage.lastIndex - 2],
-            sortedInputByUsage[0],
-            sortedInputByUsage[1],
-            sortedInputByUsage[2],
+            output.firstMost.value,
+            output.secondMost.value,
+            output.thirdMost.value,
+            output.thirdLeast.value,
+            output.secondLeast.value,
+            output.firstLeast.value,
         )
     }
 }
