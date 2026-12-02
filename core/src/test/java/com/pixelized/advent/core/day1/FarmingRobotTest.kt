@@ -39,4 +39,35 @@ class FarmingRobotTest {
         val actual = robot.travelDistance(program = program)
         assertEquals(3368, actual)
     }
+
+    @Test
+    fun testOptimizedPathing1() = runTest {
+        val actual = robot.optimizedTravelDistance(program = "rybryb")
+        assertEquals(32, actual)
+    }
+
+    @Test
+    fun testOptimizedPathing2() = runTest {
+        val actual = robot.optimizedTravelDistance(program = "vrvbvg")
+        assertEquals(33, actual)
+    }
+
+    @Test
+    fun testOptimizedPathing3() = runTest {
+        val actual = robot.optimizedTravelDistance(program = "groovyyoyo")
+        assertEquals(55, actual)
+    }
+
+    @Test
+    fun testOptimizedPathing4() = runTest {
+        val actual = robot.optimizedTravelDistance(program = "roygbvroygbvroygbv")
+        assertEquals(103, actual)
+    }
+
+    @Test
+    fun testPart2Result() = runTest {
+        val program = loadInputFile(input = Input.DAY2).first()
+        val actual = robot.optimizedTravelDistance(program = program)
+        assertEquals(5629, actual)
+    }
 }
